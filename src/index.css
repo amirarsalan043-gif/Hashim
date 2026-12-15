@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream: #FAF6EE;
+    --bg-card: #FFFFFF;
+    --ink: #1E1B18;
+    --ink-muted: #5F584F;
+    --teal: #0F5C5C;
+    --teal-light: #E6F2F0;
+    --gold: #D98A1C;
+    --gold-light: #FDF3E1;
+    --terracotta: #C84B31;
+    --emerald: #1E8449;
+  }
+
+  html {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAF6EE;
+    color: #1E1B18;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  html.large-text {
+    font-size: 18px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FAF6EE;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(15, 92, 92, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 88% 90%, rgba(217, 138, 28, 0.06) 0%, transparent 45%);
+  }
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+.app-shell {
+  max-width: 480px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  position: relative;
+}
+
+.math-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-shake {
+  animation: gentleShake 0.36s ease-in-out;
+}
